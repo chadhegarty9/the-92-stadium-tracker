@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102b25">
+<title>THE 92 — Stadium Challenge</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1714;--panel:#142720;--panel2:#1d342b;--text:#f4f7f4;--muted:#a9bbb1;--accent:#a9e5b7;--line:#2b4439}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:24px 18px 18px;background:linear-gradient(145deg,#173b30,#10251f);border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:700}.brand{font-size:34px;font-weight:900;letter-spacing:1px;margin:6px 0}.sub{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.stat{background:#244438;padding:12px;border-radius:12px}.num{font-size:25px;font-weight:800}.lab{font-size:11px;color:#c2d5ca}
+main{max-width:760px;margin:auto;padding:14px 14px 40px}.progress{height:9px;background:#30473d;border-radius:20px;overflow:hidden;margin:12px 0 4px}.bar{height:100%;width:0;background:var(--accent);transition:width .2s}
+.tabs{display:flex;gap:7px;margin:16px 0}.tabs button,.filter button,.action{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:10px 12px;font-weight:650}.tabs button.active,.filter button.active,.action.primary{background:var(--accent);color:#10251c;border-color:var(--accent)}
+input,select,textarea{width:100%;background:#0e1e18;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;margin:5px 0 12px}
+label{display:block;color:var(--muted);font-size:12px;margin-top:8px}.filter{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.filter button{font-size:12px;padding:8px 10px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:18px 0 9px}.section-title h2{font-size:17px;margin:0}.hint{font-size:12px;color:var(--muted)}
+.club{display:flex;align-items:center;gap:11px;background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:12px;margin:7px 0;width:100%;text-align:left;color:var(--text)}
+.dot{width:28px;height:28px;border-radius:50%;border:1px solid #536c60;display:grid;place-items:center;flex:none;color:var(--muted);font-size:14px}.dot.done{background:var(--accent);color:#10251c;border-color:var(--accent)}
+.clubname{font-weight:700;flex:1}.clubmeta{font-size:11px;color:var(--muted);margin-top:3px}.arrow{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;margin:10px 0}.back{background:none;border:0;color:var(--accent);padding:8px 0;font:inherit}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.action{font-size:13px;cursor:pointer}.small{font-size:12px;color:var(--muted);line-height:1.5}
+footer{border-top:1px solid var(--line);padding:18px;color:var(--muted);font-size:11px;text-align:center}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">YOUR PERSONAL FOOTBALL JOURNEY</div>
+ <div class="brand">THE 92</div>
+ <div class="sub">CLUB DIRECTORY · STADIUM CHALLENGE · 2026/27</div>
+ <div class="stats">
+  <div class="stat"><div class="num" id="total">92</div><div class="lab">CLUBS</div></div>
+  <div class="stat"><div class="num" id="visited">0</div><div class="lab">VISITED</div></div>
+  <div class="stat"><div class="num" id="left">92</div><div class="lab">TO GO</div></div>
+ </div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div class="sub" id="pct">0% of your challenge completed</div>
+</header>
+<main>
+ <div class="tabs">
+  <button class="active" data-tab="clubs">Clubs</button><button data-tab="visits">My visits</button><button data-tab="backup">Backup</button>
+ </div>
+ <section id="clubs">
+  <input id="search" placeholder="Search clubs…" autocomplete="off">
+  <div class="filter" id="filters"></div>
+  <div class="section-title"><h2 id="listTitle">All clubs</h2><span class="hint" id="count">92 clubs</span></div>
+  <div id="clubList"></div>
+ </section>
+ <section id="detail" class="hidden">
+  <button class="back" id="back">← Back to clubs</button>
+  <div class="card">
+   <div class="eyebrow" id="ddiv"></div><h2 id="dname" style="margin:7px 0 14px"></h2>
+   <label>Home stadium</label><input id="stadium" placeholder="Enter stadium name">
+   <label>Town / city</label><input id="city" placeholder="Enter town or city">
+   <label>Stadium capacity (optional)</label><input id="capacity" placeholder="e.g. 60,000" inputmode="numeric">
+   <label><input id="isVisited" type="checkbox" style="width:auto;margin-right:8px">I have visited this ground</label>
+   <label>Date visited</label><input id="date" type="date">
+   <label>Match attended</label><input id="match" placeholder="e.g. Home team v Away team">
+   <label>Score</label><input id="score" placeholder="e.g. 2–1">
+   <label>Personal ground rating (out of 10)</label><select id="rating"><option value="">Not rated</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select>
+   <label>Your notes / memories</label><textarea id="notes" rows="4" placeholder="Atmosphere, view, food, memories…"></textarea>
+   <div class="actions"><button class="action primary" id="save">Save club record</button><button class="action" id="cancel">Cancel</button></div>
+   <p class="small" id="savedMsg" aria-live="polite"></p>
+  </div>
+ </section>
+ <section id="visits" class="hidden">
+  <div class="section-title"><h2>My stadium visits</h2><span class="hint" id="visitCount">0 completed</span></div>
+  <div id="visitList"></div>
+ </section>
+ <section id="backup" class="hidden">
+  <div class="card">
+   <h2 style="margin-top:0">Keep your records safe</h2>
+   <p class="small">Your club details and visit notes are saved in this browser on this iPhone. Export a backup regularly, especially before changing phones or clearing Safari website data.</p>
+   <div class="actions"><button class="action primary" id="export">Export backup</button><button class="action" id="importBtn">Import backup</button><input id="file" type="file" accept="application/json,.json" class="hidden"></div>
+   <p class="small" id="backupMsg" aria-live="polite"></p>
+  </div>
+  <div class="card"><h3>About updates</h3><p class="small">This is a personal stadium-visit tracker. It does not yet fetch live club or stadium information. You can edit club details yourself. League membership changes each season, so check the official league lists when starting a new season.</p></div>
+ </section>
+</main>
+<footer>THE 92 · Personal stadium challenge · Your records stay in this browser</footer>
+<script>
+const divisions=[
+["Premier League",["Arsenal","Aston Villa","Bournemouth","Brentford","Brighton & Hove Albion","Chelsea","Coventry City","Crystal Palace","Everton","Fulham","Hull City","Ipswich Town","Leeds United","Liverpool","Manchester City","Manchester United","Newcastle United","Nottingham Forest","Sunderland","Tottenham Hotspur"]],
+["Championship",["Birmingham City","Blackburn Rovers","Bolton Wanderers","Bristol City","Burnley","Cardiff City","Charlton Athletic","Derby County","Lincoln City","Middlesbrough","Millwall","Norwich City","Portsmouth","Preston North End","Queens Park Rangers","Sheffield United","Southampton","Stoke City","Swansea City","Watford","West Bromwich Albion","West Ham United","Wolverhampton Wanderers","Wrexham"]],
+["League One",["AFC Wimbledon","Barnsley","Blackpool","Bradford City","Bromley","Burton Albion","Cambridge United","Doncaster Rovers","Huddersfield Town","Leicester City","Leyton Orient","Luton Town","Mansfield Town","Milton Keynes Dons","Notts County","Oxford United","Peterborough United","Plymouth Argyle","Reading","Sheffield Wednesday","Stevenage","Stockport County","Wigan Athletic","Wycombe Wanderers"]],
+["League Two",["Accrington Stanley","Barnet","Bristol Rovers","Cheltenham Town","Chesterfield","Colchester United","Crawley Town","Crewe Alexandra","Exeter City","Fleetwood Town","Gillingham","Grimsby Town","Newport County","Northampton Town","Oldham Athletic","Port Vale","Rochdale","Rotherham United","Salford City","Shrewsbury Town","Swindon Town","Tranmere Rovers","Walsall","York City"]]
+];
+const clubs=divisions.flatMap(([division,names])=>names.map(name=>({name,division})));
+const KEY="the92_records_v1";
+let records={};let activeFilter="All";let selected=null;
+try{records=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){records={}}
+const $=id=>document.getElementById(id);
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(records))}catch(e){alert("Could not save in this browser. Please export a backup.")}renderStats()}
+function done(c){return !!(records[c.name]&&records[c.name].visited)}
+function renderStats(){let n=clubs.filter(done).length;$("visited").textContent=n;$("left").textContent=92-n;$("bar").style.width=(n/92*100)+"%";$("pct").textContent=Math.round(n/92*100)+"% of your challenge completed"}
+function renderFilters(){ $("filters").innerHTML="";["All",...divisions.map(d=>d[0])].forEach(d=>{let b=document.createElement("button");b.textContent=d==="All"?"All 92":d;b.className=activeFilter===d?"active":"";b.onclick=()=>{activeFilter=d;renderFilters();renderClubs()};$("filters").append(b)})}
+function renderClubs(){let q=$("search").value.toLowerCase();let list=clubs.filter(c=>(activeFilter==="All"||c.division===activeFilter)&&c.name.toLowerCase().includes(q));$("listTitle").textContent=activeFilter==="All"?"All clubs":activeFilter;$("count").textContent=list.length+" clubs";$("clubList").innerHTML="";list.forEach(c=>{let b=document.createElement("button");b.className="club";let d=document.createElement("span");d.className="dot"+(done(c)?" done":"");d.textContent=done(c)? "✓":"○";let wrap=document.createElement("span");wrap.className="clubname";wrap.textContent=c.name;let meta=document.createElement("div");meta.className="clubmeta";meta.textContent=c.division+(records[c.name]?.stadium?" · "+records[c.name].stadium:"");wrap.append(meta);let ar=document.createElement("span");ar.className="arrow";ar.textContent="›";b.append(d,wrap,ar);b.onclick=()=>openClub(c);$("clubList").append(b)})}
+function openClub(c){selected=c;$("clubs").classList.add("hidden");$("detail").classList.remove("hidden");$("dname").textContent=c.name;$("ddiv").textContent=c.division;let r=records[c.name]||{};["stadium","city","capacity","date","match","score","rating","notes"].forEach(k=>$(k).value=r[k]||"");$("isVisited").checked=!!r.visited;$("savedMsg").textContent=""}
+function closeDetail(){ $("detail").classList.add("hidden");$("clubs").classList.remove("hidden");selected=null;renderClubs();renderVisits()}
+$("back").onclick=closeDetail;$("cancel").onclick=closeDetail;
+$("save").onclick=()=>{if(!selected)return;let r={...(records[selected.name]||{})};["stadium","city","capacity","date","match","score","rating","notes"].forEach(k=>r[k]=$(k).value);r.visited=$("isVisited").checked;records[selected.name]=r;persist();$("savedMsg").textContent="Saved on this iPhone.";renderClubs();renderVisits()};
+function renderVisits(){let doneList=clubs.filter(done);$("visitCount").textContent=doneList.length+" completed";$("visitList").innerHTML="";if(!doneList.length){$("visitList").innerHTML='<div class="card small">No grounds ticked off yet. Open a club and mark it as visited to start your challenge.</div>';return}doneList.forEach(c=>{let b=document.createElement("button");b.className="club";let w=document.createElement("span");w.className="clubname";w.textContent=c.name;let m=document.createElement("div");m.className="clubmeta";let r=records[c.name]||{};m.textContent=[r.date,r.stadium,r.match].filter(Boolean).join(" · ")||c.division;w.append(m);let a=document.createElement("span");a.textContent="›";b.append(w,a);b.onclick=()=>{showTab("clubs");openClub(c)};$("visitList").append(b)})}
+function showTab(t){["clubs","visits","backup","detail"].forEach(id=>$(id).classList.toggle("hidden",id!==t));document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));if(t==="clubs"){renderFilters();renderClubs()}if(t==="visits")renderVisits()}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+$("search").addEventListener("input",renderClubs);
+$("export").onclick=()=>{let blob=new Blob([JSON.stringify({version:1,records},null,2)],{type:"application/json"});let url=URL.createObjectURL(blob);let a=document.createElement("a");a.href=url;a.download="the-92-backup.json";a.click();URL.revokeObjectURL(url);$("backupMsg").textContent="Backup exported. Save it in the Files app."};
+$("importBtn").onclick=()=>$("file").click();
+$("file").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());let incoming=data.records||data;if(!incoming||typeof incoming!=="object")throw Error();records=incoming;persist();renderClubs();renderVisits();$("backupMsg").textContent="Backup imported successfully."}catch(err){$("backupMsg").textContent="That file could not be read as a THE 92 backup."}e.target.value=""};
+renderStats();renderFilters();renderClubs();renderVisits();
+</script>
+</body>
+</html>
